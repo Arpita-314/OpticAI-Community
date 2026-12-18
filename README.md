@@ -10,15 +10,17 @@ No account required. Try a design in your browser, inspect the proposed changes,
 
 ## Five designs to try
 
-Choose **Ring resonator** or **Thin film** in [Design Builder](https://optiqai.vercel.app/build.html). For each example, refresh first to restore defaults. Paste the command, select **Preview edits**, then **Apply changes**. Alternatively paste the linked JSON into **Edit parameters as JSON** and choose **Preview JSON**.
+**[Try the 91 nm coating](https://optiqai.vercel.app/build.html#film-91)**. Review the proposed changes, click **Apply changes**, then **Run preflight**. Look for zero cases over the limit. Now try [110 nm](https://optiqai.vercel.app/build.html#film-110) with a wider thickness tolerance and compare the results.
+
+Choose any design below to open its preview. For rings, apply the changes and download Python. The JSON links contain the complete input parameters. The abbreviated commands assume a fresh page with the template defaults.
 
 | Design | Command | What to check |
 | --- | --- | --- |
-| [Ring A](examples/ring-12.json) | `radius 12 um, gap 220 nm and width 480 nm` | 220 nm bus gap |
-| [Ring B](examples/ring-20.json) | `radius 20 um, gap 300 nm and width 500 nm` | 500 nm bus width |
-| [Ring C](examples/ring-15.json) | `radius 15 um, gap 160 nm and width 450 nm` | 160 nm bus gap |
-| [Film A](examples/film-91.json) | `thickness 91 nm, variation 3 nm and limit 1%` | 0 of 27 over limit, worst 0.456% |
-| [Film B](examples/film-110.json) | `thickness 110 nm, variation 8 nm and limit 1%` | 27 of 27 over limit, worst 5.204% |
+| [Ring A](https://optiqai.vercel.app/build.html#ring-12) · [JSON](examples/ring-12.json) | `radius 12 um, gap 220 nm and width 480 nm` | 220 nm bus gap |
+| [Ring B](https://optiqai.vercel.app/build.html#ring-20) · [JSON](examples/ring-20.json) | `radius 20 um, gap 300 nm and width 500 nm` | 500 nm bus width |
+| [Ring C](https://optiqai.vercel.app/build.html#ring-15) · [JSON](examples/ring-15.json) | `radius 15 um, gap 160 nm and width 450 nm` | 160 nm bus gap |
+| [Film A](https://optiqai.vercel.app/build.html#film-91) · [JSON](examples/film-91.json) | `thickness 91 nm, variation 3 nm and limit 1%` | 0 of 27 over limit, worst 0.456% |
+| [Film B](https://optiqai.vercel.app/build.html#film-110) · [JSON](examples/film-110.json) | `thickness 110 nm, variation 8 nm and limit 1%` | 27 of 27 over limit, worst 5.204% |
 
 **Rings.** Download Python. In a fresh Python 3.12 environment install `gdsfactory==9.51.0` and run `python ring.py` in an empty directory for each example. Open ring.gds in KLayout. We checked the bus width, gap and ring bounding width of all three files. The browser schematic exaggerates the gap. These are generic PDK layouts without optical performance predictions or foundry qualification.
 
@@ -44,6 +46,8 @@ Use two CSV files with header `wavelength_nm,transmission`. Each needs 5–20,00
 The example is synthetic. Sampling limits exclude instrument bias and noise. A shift alone cannot identify its physical cause. Use this research preview for exploration. Verify results independently before fabrication.
 
 ## Help shape OpticAI
+
+**[Share your first-run experience](https://github.com/Arpita-314/OpticAI-Community/issues/new?template=first-run.md)**. Could you get a useful result in five minutes without help? Tell us which step worked or where you stopped. Feedback is optional and public.
 
 [Report a problem](https://github.com/Arpita-314/OpticAI-Community/issues/new/choose) or request an instrument format. Use synthetic examples only. Keep lab data, customer information and foundry files private.
 

@@ -1,4 +1,4 @@
-# OptiqAI
+# OpticAI
 
 **How far did your measured resonance move?**
 
@@ -21,8 +21,8 @@ Use two CSV files with header `wavelength_nm,transmission`. Each needs 5–20,00
 
 The example is synthetic. Sampling limits exclude instrument bias and noise. A shift alone cannot identify its physical cause. Use this research preview for exploration. Verify results independently before fabrication.
 
-## Help shape OptiqAI
+## Help shape OpticAI
 
-[Report a problem](https://github.com/Arpita-314/OptiqAI-Community/issues/new/choose) or request an instrument format. Use synthetic examples only. Keep lab data, customer information and foundry files private.
+[Report a problem](https://github.com/Arpita-314/OpticAI-Community/issues/new/choose) or request an instrument format. Use synthetic examples only. Keep lab data, customer information and foundry files private.
 
-This repository contains public documentation, examples and feedback channels. It does not distribute the OptiqAI application, engine or SDK. See [scope and data handling](SCOPE.md).
+This repository contains public documentation, examples and feedback channels. It does not distribute the OpticAI application, engine or SDK. See [scope and data handling](SCOPE.md).

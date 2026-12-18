@@ -52,3 +52,7 @@ The example is synthetic. Sampling limits exclude instrument bias and noise. A s
 [Report a problem](https://github.com/Arpita-314/OpticAI-Community/issues/new/choose) or request an instrument format. Use synthetic examples only. Keep lab data, customer information and foundry files private.
 
 This repository contains public documentation, examples and feedback channels. It does not distribute the OpticAI application, engine or SDK. See [scope and data handling](SCOPE.md).
+
+## Reusing these materials
+
+The original community guides, examples and demo media are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt them commercially with attribution. Credit OpticAI, link to the license and indicate changes. See [LICENSE](LICENSE) for scope and suggested credit. Software and trademark rights are excluded.

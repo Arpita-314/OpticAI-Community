@@ -1,0 +1,8 @@
+{
+  "thickness_nm": 91,
+  "variation_nm": 3,
+  "film_index": 1.5,
+  "index_variation": 0.02,
+  "substrate_index": 2.25,
+  "max_reflectance": 0.01
+}

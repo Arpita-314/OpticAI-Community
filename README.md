@@ -1,10 +1,32 @@
 # OpticAI
 
-**How far did your measured resonance move?**
+**Sketch a ring resonator. Export the Python. Check a coating before you fabricate.**
 
-Compare two optical spectra in your browser. Inspect the wavelength shift, see what the sampling grid can resolve and export a report for your next lab meeting.
+[**Open Design Builder**](https://optiqai.vercel.app/build.html) · [Explore spectra](https://optiqai.vercel.app/index.html) · [Check a coating](https://optiqai.vercel.app/preflight.html) · [Compare measurements](https://optiqai.vercel.app/review.html)
 
-[**Open Design Review**](https://optiqai.vercel.app/review.html) · [Explore spectra](https://optiqai.vercel.app/index.html) · [Check a coating](https://optiqai.vercel.app/preflight.html)
+No account required. Try a design in your browser, inspect the proposed changes, then download your parameters or a Python script.
+
+![OpticAI walkthrough showing a ring edit, Python export, coating preflight and synthetic spectrum comparison](images/demo.gif)
+
+## Five designs to try
+
+Choose **Ring resonator** or **Thin film** in [Design Builder](https://optiqai.vercel.app/build.html). For each example, refresh first to restore defaults. Paste the command, select **Preview edits**, then **Apply changes**. Alternatively paste the linked JSON into **Edit parameters as JSON** and choose **Preview JSON**.
+
+| Design | Command | What to check |
+| --- | --- | --- |
+| [Ring A](examples/ring-12.json) | `radius 12 um, gap 220 nm and width 480 nm` | 220 nm bus gap |
+| [Ring B](examples/ring-20.json) | `radius 20 um, gap 300 nm and width 500 nm` | 500 nm bus width |
+| [Ring C](examples/ring-15.json) | `radius 15 um, gap 160 nm and width 450 nm` | 160 nm bus gap |
+| [Film A](examples/film-91.json) | `thickness 91 nm, variation 3 nm and limit 1%` | 0 of 27 over limit, worst 0.456% |
+| [Film B](examples/film-110.json) | `thickness 110 nm, variation 8 nm and limit 1%` | 27 of 27 over limit, worst 5.204% |
+
+**Rings.** Download Python. In a fresh Python 3.12 environment install `gdsfactory==9.51.0` and run `python ring.py` in an empty directory for each example. Open ring.gds in KLayout. We checked the bus width, gap and ring bounding width of all three files. The browser schematic exaggerates the gap. These are generic PDK layouts without optical performance predictions or foundry qualification.
+
+**Films.** Select **Run preflight** in the browser. The examples use air, a constant film index of 1.50 ± 0.02, a substrate index of 2.25 and normal incidence over 520–580 nm. The grid counts describe sampled cases, not manufacturing yield. The optional film Python export requires the separately distributed SDK.
+
+## How far did your measured resonance move?
+
+[Open Design Review](https://optiqai.vercel.app/review.html) to compare a simulated dip with a measured one.
 
 ![Synthetic ring example showing a measured dip 0.22 nm above the simulated dip](images/review.png)
 

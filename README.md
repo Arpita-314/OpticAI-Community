@@ -1,5 +1,7 @@
 # OpticAI
 
+**[Phase 1 integration preview](PHASE-1.md)** · Check your CSV exporter against a known +0.22 nm resonance shift and request an integration.
+
 **Sketch a ring resonator. Export the Python. Check a coating before you fabricate.**
 
 [**Open Design Builder**](https://optiqai.vercel.app/build.html) · [Explore spectra](https://optiqai.vercel.app/index.html) · [Check a coating](https://optiqai.vercel.app/preflight.html) · [Compare measurements](https://optiqai.vercel.app/review.html)

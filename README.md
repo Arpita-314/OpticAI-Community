@@ -2,6 +2,8 @@
 
 ## Offline Python client · Developer beta
 
+**[Join the five-minute beta test](https://github.com/Arpita-314/OpticAI-Community/issues/1)** · Try the [browser demo](https://optiqai.vercel.app/review.html) or the offline client below. Tell us where you got stuck.
+
 [Download OpticAI-Client-0.1.0rc2.zip](https://raw.githubusercontent.com/Arpita-314/OpticAI-Community/main/downloads/OpticAI-Client-0.1.0rc2.zip) · Python 3.10+ · No account or runtime dependencies
 
 Extract the ZIP, open a terminal in the extracted folder and run these commands in a fresh Python environment.

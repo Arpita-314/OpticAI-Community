@@ -1,5 +1,21 @@
 # OpticAI
 
+## Offline Python client · Developer beta
+
+[Download OpticAI-Client-0.1.0rc2.zip](https://raw.githubusercontent.com/Arpita-314/OpticAI-Community/main/downloads/OpticAI-Client-0.1.0rc2.zip) · Python 3.10+ · No account or runtime dependencies
+
+Extract the ZIP, open a terminal in the extracted folder and run these commands in a fresh Python environment.
+
+```bash
+python -m pip install --no-index --no-deps opticai_client-0.1.0rc2-py3-none-any.whl
+python check_demo.py
+python -m opticai_client simulation.csv measurement.csv
+```
+
+Expect a **+0.22 nm** shift with sampling limits of **+0.20 to +0.24 nm**. Both files are synthetic. A review result means the comparison needs inspection. Sampling limits exclude calibration and noise. The standalone client uses Apache-2.0. See the included LICENSE and NOTICE. The engine is private.
+
+Archive SHA-256 `c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5`
+
 **[Phase 1 integration preview](PHASE-1.md)** · Check your CSV exporter against a known +0.22 nm resonance shift and request an integration.
 
 **Sketch a ring resonator. Export the Python. Check a coating before you fabricate.**

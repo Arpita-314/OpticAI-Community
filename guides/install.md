@@ -1,6 +1,15 @@
 # Install the offline client
 
-The client is one pure-Python module with no runtime dependencies. It runs on Python 3.10 or later. You download it as a ZIP from GitHub Releases. It is **not** on PyPI, so `pip install opticai` or `pip install opticai-client` will not find it.
+The client is one pure-Python module with no runtime dependencies. It runs on Python 3.10 or later.
+
+Install the [PyPI beta](https://pypi.org/project/opticai-client/0.1.0rc2/) with Python 3.10+ in a fresh environment.
+
+```bash
+python -m pip install opticai-client==0.1.0rc2
+python -m opticai_client --help
+```
+
+For the sample CSVs and self-test, use the ZIP below. Skip the local wheel installation if you installed from PyPI.
 
 [Download OpticAI-Client-0.1.0rc2.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc2/OpticAI-Client-0.1.0rc2.zip) from the [client-v0.1.0rc2 prerelease](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc2).
 
@@ -67,7 +76,7 @@ Tested on Windows 11 with Python 3.13 on 2026-12-19. The install took about four
 | `No module named pip` | The environment was created without pip | Run `python -m ensurepip --upgrade` with the same interpreter, or recreate the environment. On Debian and Ubuntu, install `python3-venv`. |
 | `No module named opticai_client` | Installed with one interpreter, ran another | Use the same `.venv` interpreter for both commands, as above. Check with `python -c "import sys; print(sys.executable)"`. |
 | `Install the included wheel in a fresh environment` | Another version of `opticai-client` is installed | Create a new environment and install the included wheel. |
-| `pip install opticai` finds nothing or installs something else | The client is not on PyPI | Install the `.whl` file from the ZIP with `--no-index --no-deps`. No other package name is official. |
+| `pip install opticai` finds nothing or installs something else | The distribution name is `opticai-client` | Run `python -m pip install opticai-client==0.1.0rc2`. |
 | `requires a different Python` | Python older than 3.10 | Install Python 3.10 or later. |
 | `Specify wavelength_nm or wavelength_um and transmission or transmission_db` | Header differs, for example spaces after the comma, capital letters or a semicolon delimiter | Use exactly `wavelength_nm,transmission` with a comma delimiter. See the [CSV contract](../PHASE-1.md#export-contract-v1). |
 | `not enough values to unpack (expected 2, got 0)` | An empty line, often at the end of the file | Delete blank lines. This message will become clearer in a later release. |

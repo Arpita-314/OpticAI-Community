@@ -1,0 +1,45 @@
+name: Publish verified OpticAI client to PyPI
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-pypi.yml']
+permissions: {}
+concurrency: opticai-client-pypi
+jobs:
+  publish:
+    if: github.repository == 'Arpita-314/OpticAI-Community' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Extract only the reviewed standalone client
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 https://raw.githubusercontent.com/Arpita-314/OpticAI-Community/b018c209ab45dc5bf87d8b1d58c7c9f2d5ef5bcfb5729bebb3eb6d324bfab41c/downloads/OpticAI-Client-0.1.0rc2.zip -o kit.zip
+          echo "c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5  kit.zip" | sha256sum -c -
+          mkdir dist
+          unzip -j kit.zip opticai_client-0.1.0rc2-py3-none-any.whl -d dist
+          echo "4cc7760ada746262722aa6f0b49f3f1b382ac47bd1c44406b9d6f5dc58120741  dist/opticai_client-0.1.0rc2-py3-none-any.whl" | sha256sum -c -
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the PyPI download and run the offline test
+        run: |
+          set -euo pipefail
+          python3 -m venv venv
+          echo 'opticai-client==0.1.0rc2 --hash=sha256:4cc7760ada746262722aa6f0b49f3f1b382ac47bd1c44406b9d6f5dc58120741' > pinned.txt
+          for i in {1..10}; do
+            venv/bin/python -m pip --isolated install --index-url https://pypi.org/simple --no-cache-dir --require-hashes --no-deps -r pinned.txt && break
+            sleep 12
+          done
+          curl -fsSL https://raw.githubusercontent.com/Arpita-314/OpticAI-Community/b018c209ab45dc5bf87d8b1d58c7c9f2d5ef5bcfb5729bebb3eb6d324bfab41c/downloads/OpticAI-Client-0.1.0rc2.zip -o kit.zip
+          echo "c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5  kit.zip" | sha256sum -c -
+          unzip -q kit.zip
+          venv/bin/python -I check_demo.py

@@ -8,6 +8,15 @@
 
 ## Five-minute quickstart
 
+Install the [PyPI beta](https://pypi.org/project/opticai-client/0.1.0rc2/) with Python 3.10+ in a fresh environment.
+
+```bash
+python -m pip install opticai-client==0.1.0rc2
+python -m opticai_client --help
+```
+
+For the sample CSVs and self-test, use the ZIP below. Skip the local wheel installation if you installed from PyPI.
+
 Extract [OpticAI-Client-0.1.0rc2.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc2/OpticAI-Client-0.1.0rc2.zip), open a terminal in the extracted folder and run these commands in a fresh Python environment. On Windows use `py` if `python` is not found. Per-platform steps are in the [install guide](guides/install.md).
 
 ```bash
@@ -24,7 +33,7 @@ result = compare_csv("simulation.csv", "measurement.csv")
 print(result["status"], result["shift_nm"], result["reasons"])
 ```
 
-Both files are synthetic. Sampling limits cover grid spacing only. They exclude calibration, noise and drift, and they are no fabrication guarantee. The client is not on PyPI. Install only the wheel from the ZIP. The standalone client uses Apache-2.0. See the included LICENSE and NOTICE. The scientific engine is private.
+Both files are synthetic. Sampling limits cover grid spacing only. They exclude calibration, noise and drift, and they are no fabrication guarantee. The standalone client uses Apache-2.0. See the included LICENSE and NOTICE. The scientific engine is private.
 
 Archive SHA-256 `c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5`
 

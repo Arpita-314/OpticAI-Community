@@ -16,6 +16,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        env:
+          # Match the repository object format when checkout runs git init.
+          GIT_DEFAULT_HASH: sha256
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}

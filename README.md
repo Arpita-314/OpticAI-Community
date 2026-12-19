@@ -1,12 +1,14 @@
 # OpticAI
 
-## Offline Python client · Developer beta
+**Compare simulated and measured optical spectra offline with Python.** Give OpticAI two transmission CSVs, one simulated and one measured. It reports how far the resonance dip moved, with the sign, and whether the wavelength grid can actually resolve that shift. It runs on the standard library alone, with no account or network.
 
-**[Join the five-minute beta test](https://github.com/Arpita-314/OpticAI-Community/issues/1)** · Try the [browser demo](https://optiqai.vercel.app/review.html) or the offline client below. Tell us where you got stuck.
+![Synthetic ring example showing a measured dip 0.22 nm above the simulated dip](images/review.png)
 
-[Download OpticAI-Client-0.1.0rc2.zip](https://raw.githubusercontent.com/Arpita-314/OpticAI-Community/main/downloads/OpticAI-Client-0.1.0rc2.zip) · Python 3.10+ · No account or runtime dependencies
+**[Try it in your browser](https://optiqai.vercel.app/review.html)**, with nothing to install · **[Download the offline client](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc2)**, developer beta 0.1.0rc2, Python 3.10+ · **[Tell us where it broke](https://github.com/Arpita-314/OpticAI-Community/issues/1)**
 
-Extract the ZIP, open a terminal in the extracted folder and run these commands in a fresh Python environment.
+## Five-minute quickstart
+
+Extract [OpticAI-Client-0.1.0rc2.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc2/OpticAI-Client-0.1.0rc2.zip), open a terminal in the extracted folder and run these commands in a fresh Python environment. On Windows use `py` if `python` is not found. Per-platform steps are in the [install guide](guides/install.md).
 
 ```bash
 python -m pip install --no-index --no-deps opticai_client-0.1.0rc2-py3-none-any.whl
@@ -14,9 +16,19 @@ python check_demo.py
 python -m opticai_client simulation.csv measurement.csv
 ```
 
-Expect a **+0.22 nm** shift with sampling limits of **+0.20 to +0.24 nm**. Both files are synthetic. A review result means the comparison needs inspection. Sampling limits exclude calibration and noise. The standalone client uses Apache-2.0. See the included LICENSE and NOTICE. The engine is private.
+Expect a **+0.22 nm** shift with sampling limits of **+0.20 to +0.24 nm** and exit code 0. Swap the files and the sign flips. Compare a file with itself and you get 0 nm with `review`, because the limits straddle zero. Exit codes are 0 resolved, 1 review and 2 invalid input.
+
+```python
+from opticai_client import compare_csv
+result = compare_csv("simulation.csv", "measurement.csv")
+print(result["status"], result["shift_nm"], result["reasons"])
+```
+
+Both files are synthetic. Sampling limits cover grid spacing only. They exclude calibration, noise and drift, and they are no fabrication guarantee. The client is not on PyPI. Install only the wheel from the ZIP. The standalone client uses Apache-2.0. See the included LICENSE and NOTICE. The scientific engine is private.
 
 Archive SHA-256 `c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5`
+
+**Guides** · [Install](guides/install.md) · [Compare spectra](guides/01-signed-shift.md) · [Interpret a review](guides/02-review.md) · [S-parameters to power](guides/03-s-parameters.md) · [All tasks](guides/README.md) · [Contributing](CONTRIBUTING.md)
 
 **[Phase 1 integration preview](PHASE-1.md)** · Check your CSV exporter against a known +0.22 nm resonance shift and request an integration.
 
@@ -49,8 +61,6 @@ Choose any design below to open its preview. For rings, apply the changes and do
 ## How far did your measured resonance move?
 
 [Open Design Review](https://optiqai.vercel.app/review.html) to compare a simulated dip with a measured one.
-
-![Synthetic ring example showing a measured dip 0.22 nm above the simulated dip](images/review.png)
 
 ## Try it in under a minute
 

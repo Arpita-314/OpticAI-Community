@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GUIDES = sorted((ROOT / "guides").glob("*.md"))
 DOCS = [ROOT / "README.md", ROOT / "PHASE-1.md", ROOT / "SCOPE.md",
         ROOT / "CONTRIBUTING.md", *GUIDES]
-ZIP = ROOT / "downloads" / "OpticAI-Client-0.1.0rc2.zip"
+ZIP = ROOT / "downloads" / "OpticAI-Client-0.1.0rc3.zip"
 PAIR = re.compile(r"```python\n(.*?)```\n\n```text\n(.*?)```", re.S)
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 

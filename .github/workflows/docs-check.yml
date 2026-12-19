@@ -23,10 +23,10 @@ jobs:
         shell: python
         run: |
           import hashlib, pathlib, subprocess, sys, zipfile
-          z = pathlib.Path("downloads/OpticAI-Client-0.1.0rc2.zip")
-          assert hashlib.sha256(z.read_bytes()).hexdigest() == "c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5"
+          z = pathlib.Path("downloads/OpticAI-Client-0.1.0rc3.zip")
+          assert hashlib.sha256(z.read_bytes()).hexdigest() == "c0790098b5f42b998af8a5a49500b780f63eb50419c8ced186d5b35423155492"
           zipfile.ZipFile(z).extractall("client-zip")
           subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--no-deps",
-                          "client-zip/opticai_client-0.1.0rc2-py3-none-any.whl"], check=True)
+                          "client-zip/opticai_client-0.1.0rc3-py3-none-any.whl"], check=True)
           subprocess.run([sys.executable, "check_demo.py"], cwd="client-zip", check=True)
       - run: python -m unittest discover -s tests -v

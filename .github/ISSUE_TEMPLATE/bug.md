@@ -9,7 +9,7 @@ What happened and what did you expect?
 
 ### Where
 
-Browser demo, or the offline client (version, for example 0.1.0rc2)
+Browser demo, or the offline client (version, for example 0.1.0rc3)
 
 ### Reproduction or synthetic example
 

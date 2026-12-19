@@ -4,23 +4,23 @@
 
 ![Synthetic ring example showing a measured dip 0.22 nm above the simulated dip](images/review.png)
 
-**[Try it in your browser](https://optiqai.vercel.app/review.html)**, with nothing to install · **[Download the offline client](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc2)**, developer beta 0.1.0rc2, Python 3.10+ · **[Tell us where it broke](https://github.com/Arpita-314/OpticAI-Community/issues/1)**
+**[Try it in your browser](https://optiqai.vercel.app/review.html)**, with nothing to install · **[Download the offline client](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc3)**, developer beta 0.1.0rc3, Python 3.10+ · **[Tell us where it broke](https://github.com/Arpita-314/OpticAI-Community/issues/1)**
 
 ## Five-minute quickstart
 
-Install the [PyPI beta](https://pypi.org/project/opticai-client/0.1.0rc2/) with Python 3.10+ in a fresh environment.
+Install the [PyPI beta](https://pypi.org/project/opticai-client/0.1.0rc3/) with Python 3.10+ in a fresh environment.
 
 ```bash
-python -m pip install opticai-client==0.1.0rc2
+python -m pip install opticai-client==0.1.0rc3
 python -m opticai_client --help
 ```
 
 For the sample CSVs and self-test, use the ZIP below. Skip the local wheel installation if you installed from PyPI.
 
-Extract [OpticAI-Client-0.1.0rc2.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc2/OpticAI-Client-0.1.0rc2.zip), open a terminal in the extracted folder and run these commands in a fresh Python environment. On Windows use `py` if `python` is not found. Per-platform steps are in the [install guide](guides/install.md).
+Extract [OpticAI-Client-0.1.0rc3.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc3/OpticAI-Client-0.1.0rc3.zip), open a terminal in the extracted folder and run these commands in a fresh Python environment. On Windows use `py` if `python` is not found. Per-platform steps are in the [install guide](guides/install.md).
 
 ```bash
-python -m pip install --no-index --no-deps opticai_client-0.1.0rc2-py3-none-any.whl
+python -m pip install --no-index --no-deps opticai_client-0.1.0rc3-py3-none-any.whl
 python check_demo.py
 python -m opticai_client simulation.csv measurement.csv
 ```
@@ -35,7 +35,7 @@ print(result["status"], result["shift_nm"], result["reasons"])
 
 Both files are synthetic. Sampling limits cover grid spacing only. They exclude calibration, noise and drift, and they are no fabrication guarantee. The standalone client uses Apache-2.0. See the included LICENSE and NOTICE. The scientific engine is private.
 
-Archive SHA-256 `c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5`
+Archive SHA-256 `c0790098b5f42b998af8a5a49500b780f63eb50419c8ced186d5b35423155492`
 
 **Guides** · [Install](guides/install.md) · [Compare spectra](guides/01-signed-shift.md) · [Interpret a review](guides/02-review.md) · [S-parameters to power](guides/03-s-parameters.md) · [All tasks](guides/README.md) · [Contributing](CONTRIBUTING.md)
 

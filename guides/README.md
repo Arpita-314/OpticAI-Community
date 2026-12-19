@@ -21,7 +21,7 @@ Pick the task you have. Every example uses invented data and runs with the offli
 
 | Part | Where | License |
 | --- | --- | --- |
-| Offline Python client `opticai_client` | ZIP on [GitHub Releases](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc2) | Apache-2.0, in the ZIP's LICENSE and NOTICE |
+| Offline Python client `opticai_client` | ZIP on [GitHub Releases](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc3) | Apache-2.0, in the ZIP's LICENSE and NOTICE |
 | Browser demo | [optiqai.vercel.app](https://optiqai.vercel.app/review.html) | No software license granted |
 | Guides, examples and demo media in this repository | Here | See [LICENSE](../LICENSE) for which files are covered |
 | Scientific engine, SDK and layout tools | Private | Not distributed |

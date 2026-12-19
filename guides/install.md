@@ -2,30 +2,30 @@
 
 The client is one pure-Python module with no runtime dependencies. It runs on Python 3.10 or later.
 
-Install the [PyPI beta](https://pypi.org/project/opticai-client/0.1.0rc2/) with Python 3.10+ in a fresh environment.
+Install the [PyPI beta](https://pypi.org/project/opticai-client/0.1.0rc3/) with Python 3.10+ in a fresh environment.
 
 ```bash
-python -m pip install opticai-client==0.1.0rc2
+python -m pip install opticai-client==0.1.0rc3
 python -m opticai_client --help
 ```
 
 For the sample CSVs and self-test, use the ZIP below. Skip the local wheel installation if you installed from PyPI.
 
-[Download OpticAI-Client-0.1.0rc2.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc2/OpticAI-Client-0.1.0rc2.zip) from the [client-v0.1.0rc2 prerelease](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc2).
+[Download OpticAI-Client-0.1.0rc3.zip](https://github.com/Arpita-314/OpticAI-Community/releases/download/client-v0.1.0rc3/OpticAI-Client-0.1.0rc3.zip) from the [client-v0.1.0rc3 prerelease](https://github.com/Arpita-314/OpticAI-Community/releases/tag/client-v0.1.0rc3).
 
 ## 1. Check the archive
 
 Compare the SHA-256 digest with the value below before extracting. Stop if they differ.
 
 ```text
-c461c1df286915b1feb9a864c6f6727fc88c45e48b6379211b2a53bb01f6f9d5
+c0790098b5f42b998af8a5a49500b780f63eb50419c8ced186d5b35423155492
 ```
 
 | System | Command |
 | --- | --- |
-| Windows PowerShell | `Get-FileHash .\OpticAI-Client-0.1.0rc2.zip -Algorithm SHA256` |
-| macOS | `shasum -a 256 OpticAI-Client-0.1.0rc2.zip` |
-| Linux | `sha256sum OpticAI-Client-0.1.0rc2.zip` |
+| Windows PowerShell | `Get-FileHash .\OpticAI-Client-0.1.0rc3.zip -Algorithm SHA256` |
+| macOS | `shasum -a 256 OpticAI-Client-0.1.0rc3.zip` |
+| Linux | `sha256sum OpticAI-Client-0.1.0rc3.zip` |
 
 The extracted folder also contains `SHA256SUMS`. `check_demo.py` verifies every file against it before running.
 
@@ -37,7 +37,7 @@ Extract the ZIP and open a terminal in the extracted folder. These commands call
 
 ```text
 py -m venv .venv
-.venv\Scripts\python -m pip install --no-index --no-deps opticai_client-0.1.0rc2-py3-none-any.whl
+.venv\Scripts\python -m pip install --no-index --no-deps opticai_client-0.1.0rc3-py3-none-any.whl
 .venv\Scripts\python check_demo.py
 .venv\Scripts\python -m opticai_client simulation.csv measurement.csv
 ```
@@ -48,7 +48,7 @@ If `py` is missing, use `python`.
 
 ```text
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps opticai_client-0.1.0rc2-py3-none-any.whl
+.venv/bin/python -m pip install --no-index --no-deps opticai_client-0.1.0rc3-py3-none-any.whl
 .venv/bin/python check_demo.py
 .venv/bin/python -m opticai_client simulation.csv measurement.csv
 ```
@@ -76,7 +76,7 @@ Tested on Windows 11 with Python 3.13 on 2026-12-19. The install took about four
 | `No module named pip` | The environment was created without pip | Run `python -m ensurepip --upgrade` with the same interpreter, or recreate the environment. On Debian and Ubuntu, install `python3-venv`. |
 | `No module named opticai_client` | Installed with one interpreter, ran another | Use the same `.venv` interpreter for both commands, as above. Check with `python -c "import sys; print(sys.executable)"`. |
 | `Install the included wheel in a fresh environment` | Another version of `opticai-client` is installed | Create a new environment and install the included wheel. |
-| `pip install opticai` finds nothing or installs something else | The distribution name is `opticai-client` | Run `python -m pip install opticai-client==0.1.0rc2`. |
+| `pip install opticai` finds nothing or installs something else | The distribution name is `opticai-client` | Run `python -m pip install opticai-client==0.1.0rc3`. |
 | `requires a different Python` | Python older than 3.10 | Install Python 3.10 or later. |
 | `Specify wavelength_nm or wavelength_um and transmission or transmission_db` | Header differs, for example spaces after the comma, capital letters or a semicolon delimiter | Use exactly `wavelength_nm,transmission` with a comma delimiter. See the [CSV contract](../PHASE-1.md#export-contract-v1). |
 | `not enough values to unpack (expected 2, got 0)` | An empty line, often at the end of the file | Delete blank lines. This message will become clearer in a later release. |

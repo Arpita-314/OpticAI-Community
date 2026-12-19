@@ -19,7 +19,7 @@ This repository holds public guides, invented example data and feedback channels
 ## Run the checks
 
 ```text
-python -m pip install --no-index --no-deps opticai_client-0.1.0rc2-py3-none-any.whl
+python -m pip install --no-index --no-deps opticai_client-0.1.0rc3-py3-none-any.whl
 python -m unittest discover -s tests -v
 ```
 

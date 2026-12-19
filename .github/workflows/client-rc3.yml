@@ -1,0 +1,28 @@
+name: Client beta 0.1.0rc3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/client-rc3.yml', 'downloads/OpticAI-Client-0.1.0rc3.zip']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'Arpita-314/OpticAI-Community'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch and verify the exact reviewed client archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/downloads/OpticAI-Client-0.1.0rc3.zip" -o OpticAI-Client-0.1.0rc3.zip
+          echo 'c0790098b5f42b998af8a5a49500b780f63eb50419c8ced186d5b35423155492  OpticAI-Client-0.1.0rc3.zip' | sha256sum -c -
+          unzip -t OpticAI-Client-0.1.0rc3.zip
+      - name: Publish client only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Arpita-314/OpticAI-Community
+        run: |
+          gh release create client-v0.1.0rc3 OpticAI-Client-0.1.0rc3.zip --target "$GITHUB_SHA" --prerelease --title "OpticAI offline client 0.1.0rc3" --notes "Extract the ZIP and open README.md. Python 3.10+ and pip required. Includes two synthetic spectra and a self-test. New: --reference compares a solver result with a reference spectrum. Research preview. The private engine is excluded."
+          gh release view client-v0.1.0rc3 --json assets,url

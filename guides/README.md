@@ -9,6 +9,7 @@ Pick the task you have. Every example uses invented data and runs with the offli
 | Try it without installing anything | [Browser demo](https://optiqai.vercel.app/review.html) |
 | Export from my simulator or instrument in the right format | [Exporter contract](../PHASE-1.md#export-contract-v1) · [S-parameters to power](03-s-parameters.md) |
 | Understand a `review` result or a withheld shift | [Interpret a review result](02-review.md) |
+| Check my FDTD or solver setup against exact answers | [Planar reference cases](../reference/README.md) |
 | Fix an install or file error | [Troubleshooting](install.md#troubleshooting) |
 | Ask for a new file format or integration | [Request an integration](https://github.com/Arpita-314/OpticAI-Community/issues/new?template=integration.md) |
 | Report a bug | [Report a problem](https://github.com/Arpita-314/OpticAI-Community/issues/new?template=bug.md) |

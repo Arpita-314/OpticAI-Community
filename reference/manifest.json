@@ -1,0 +1,1019 @@
+{
+ "pack": "opticai-planar-reference",
+ "version": 1,
+ "convention": "exp(-i w t); eps(w) = eps_inf + i sigma/(w eps0); n + ik with k >= 0; ambient vacuum n = 1; R, T, A are power fractions; T is power into the substrate (half-space), A = 1 - R - T",
+ "wavelength_nm": {
+  "start": 1200.0,
+  "stop": 1700.0,
+  "step": 5.0,
+  "samples": 101
+ },
+ "validation": "every value computed by two independent solvers; max disagreement <= 1e-09",
+ "suggested_tolerance": 0.01,
+ "cases": [
+  {
+   "id": "R01",
+   "title": "Bare glass, normal incidence",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.0
+     ],
+     "1450": [
+      2.25,
+      0.0
+     ],
+     "1700": [
+      2.25,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [],
+   "theta0_rad": 0.0,
+   "polarization": "s",
+   "purpose": "Normalization and monitor placement: R must be 0.04 everywhere.",
+   "file": "cases/R01.csv",
+   "solver_agreement": 2.7755575615628914e-17,
+   "sha256": "68a1d613c279867550419cf02686e9b7f943a792f3b8b616a1ada070eacbfd11"
+  },
+  {
+   "id": "R02",
+   "title": "Free-standing 500 nm Si slab, normal incidence",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 12.1104,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        12.1104,
+        0.0
+       ],
+       "1450": [
+        12.1104,
+        0.0
+       ],
+       "1700": [
+        12.1104,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 500.0
+    }
+   ],
+   "theta0_rad": 0.0,
+   "polarization": "s",
+   "purpose": "Fabry-Perot fringes: checks phase accuracy and resolution.",
+   "file": "cases/R02.csv",
+   "solver_agreement": 1.7763568394002505e-15,
+   "sha256": "0b40fb0496e73c17e16a7428af3bc5a15133f2db784df16aeca45986f410ac53"
+  },
+  {
+   "id": "R03",
+   "title": "Free-standing 500 nm Si slab, 0.5 rad, s",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 12.1104,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        12.1104,
+        0.0
+       ],
+       "1450": [
+        12.1104,
+        0.0
+       ],
+       "1700": [
+        12.1104,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 500.0
+    }
+   ],
+   "theta0_rad": 0.5,
+   "polarization": "s",
+   "purpose": "Oblique incidence, s.",
+   "file": "cases/R03.csv",
+   "solver_agreement": 1.9984014443252818e-15,
+   "sha256": "6f8fe9754c1f9192787af73e8224a4d328547705a2306139c65e20cbd63bdd0c"
+  },
+  {
+   "id": "R04",
+   "title": "Free-standing 500 nm Si slab, 0.5 rad, p",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 12.1104,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        12.1104,
+        0.0
+       ],
+       "1450": [
+        12.1104,
+        0.0
+       ],
+       "1700": [
+        12.1104,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 500.0
+    }
+   ],
+   "theta0_rad": 0.5,
+   "polarization": "p",
+   "purpose": "Oblique incidence, p.",
+   "file": "cases/R04.csv",
+   "solver_agreement": 2.1094237467877974e-15,
+   "sha256": "a3ee2c1d46af431fd7824b85123d4df58dd2c9fce70b28ed7556632ad478d790"
+  },
+  {
+   "id": "R05",
+   "title": "Quarter-wave SiO2 on Si at 1550 nm, normal incidence",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 12.1104,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      12.1104,
+      0.0
+     ],
+     "1450": [
+      12.1104,
+      0.0
+     ],
+     "1700": [
+      12.1104,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 2.1025,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        2.1025,
+        0.0
+       ],
+       "1450": [
+        2.1025,
+        0.0
+       ],
+       "1700": [
+        2.1025,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 267.241
+    }
+   ],
+   "theta0_rad": 0.0,
+   "polarization": "s",
+   "purpose": "Anti-reflection minimum position near 1550 nm.",
+   "file": "cases/R05.csv",
+   "solver_agreement": 1.5543122344752192e-15,
+   "sha256": "35ffa0474585e15473445c13ad41636ace9494c4237612859e1f0506dde6607e"
+  },
+  {
+   "id": "R06",
+   "title": "TiO2/SiO2/TiO2 on glass, 0.3 rad, s",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.0
+     ],
+     "1450": [
+      2.25,
+      0.0
+     ],
+     "1700": [
+      2.25,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 5.76,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        5.76,
+        0.0
+       ],
+       "1450": [
+        5.76,
+        0.0
+       ],
+       "1700": [
+        5.76,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 160.0
+    },
+    {
+     "medium": {
+      "eps_inf": 2.1025,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        2.1025,
+        0.0
+       ],
+       "1450": [
+        2.1025,
+        0.0
+       ],
+       "1700": [
+        2.1025,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 267.0
+    },
+    {
+     "medium": {
+      "eps_inf": 5.76,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        5.76,
+        0.0
+       ],
+       "1450": [
+        5.76,
+        0.0
+       ],
+       "1700": [
+        5.76,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 160.0
+    }
+   ],
+   "theta0_rad": 0.3,
+   "polarization": "s",
+   "purpose": "Multilayer interference, s.",
+   "file": "cases/R06.csv",
+   "solver_agreement": 9.992007221626409e-16,
+   "sha256": "25d89128cb66c850383a439c0eb5c141b421ff24cf87c4252e781a708e0c0524"
+  },
+  {
+   "id": "R07",
+   "title": "TiO2/SiO2/TiO2 on glass, 0.3 rad, p",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.0
+     ],
+     "1450": [
+      2.25,
+      0.0
+     ],
+     "1700": [
+      2.25,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 5.76,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        5.76,
+        0.0
+       ],
+       "1450": [
+        5.76,
+        0.0
+       ],
+       "1700": [
+        5.76,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 160.0
+    },
+    {
+     "medium": {
+      "eps_inf": 2.1025,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        2.1025,
+        0.0
+       ],
+       "1450": [
+        2.1025,
+        0.0
+       ],
+       "1700": [
+        2.1025,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 267.0
+    },
+    {
+     "medium": {
+      "eps_inf": 5.76,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        5.76,
+        0.0
+       ],
+       "1450": [
+        5.76,
+        0.0
+       ],
+       "1700": [
+        5.76,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 160.0
+    }
+   ],
+   "theta0_rad": 0.3,
+   "polarization": "p",
+   "purpose": "Multilayer interference, p.",
+   "file": "cases/R07.csv",
+   "solver_agreement": 9.43689570931383e-16,
+   "sha256": "3f31dc57e03cf9c371c5392ccd9bb60b5310e01f339472066bf91058ea5cee03"
+  },
+  {
+   "id": "R08",
+   "title": "200 nm n = 2.0 film on glass, 1.0 rad, s",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.0
+     ],
+     "1450": [
+      2.25,
+      0.0
+     ],
+     "1700": [
+      2.25,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 4.0,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        4.0,
+        0.0
+       ],
+       "1450": [
+        4.0,
+        0.0
+       ],
+       "1700": [
+        4.0,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 200.0
+    }
+   ],
+   "theta0_rad": 1.0,
+   "polarization": "s",
+   "purpose": "Steep incidence: checks Bloch-periodic / angled-source setup.",
+   "file": "cases/R08.csv",
+   "solver_agreement": 5.551115123125783e-16,
+   "sha256": "60711d31cb25c63751654214995ef8f06020cf7cfd07d4ceced9a11ef9b8b4e6"
+  },
+  {
+   "id": "R09",
+   "title": "200 nm n = 2.0 film on glass, 1.0 rad, p",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.0
+     ],
+     "1450": [
+      2.25,
+      0.0
+     ],
+     "1700": [
+      2.25,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 4.0,
+      "sigma_S_per_m": 0.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        4.0,
+        0.0
+       ],
+       "1450": [
+        4.0,
+        0.0
+       ],
+       "1700": [
+        4.0,
+        0.0
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0
+     },
+     "thickness_nm": 200.0
+    }
+   ],
+   "theta0_rad": 1.0,
+   "polarization": "p",
+   "purpose": "Steep incidence near Brewster, p.",
+   "file": "cases/R09.csv",
+   "solver_agreement": 1.2212453270876722e-15,
+   "sha256": "434e1e5dd4070f90306db172b80e45a1641c6b4bafd7f0bd6216abf3884432ad"
+  },
+  {
+   "id": "R10",
+   "title": "Conductive substrate (eps 2.25, 1e4 S/m), 0.5 rad, s",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 10000.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.7195018995917108
+     ],
+     "1450": [
+      2.25,
+      0.869398128673317
+     ],
+     "1700": [
+      2.25,
+      1.0192943577549234
+     ]
+    },
+    "meep_D_conductivity_a_1um": 1.6743569496305326
+   },
+   "layers": [],
+   "theta0_rad": 0.5,
+   "polarization": "s",
+   "purpose": "Absorbing exit medium. T is the power entering the substrate at the interface; in a finite cell compare R, or put the T monitor just inside the substrate.",
+   "file": "cases/R10.csv",
+   "solver_agreement": 8.881784197001252e-16,
+   "sha256": "c75f7cf1351a2ad0da6acdddee22831965b6074aba64701eaf88c74645a70049"
+  },
+  {
+   "id": "R11",
+   "title": "Conductive substrate (eps 2.25, 1e4 S/m), 0.5 rad, p",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 10000.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.7195018995917108
+     ],
+     "1450": [
+      2.25,
+      0.869398128673317
+     ],
+     "1700": [
+      2.25,
+      1.0192943577549234
+     ]
+    },
+    "meep_D_conductivity_a_1um": 1.6743569496305326
+   },
+   "layers": [],
+   "theta0_rad": 0.5,
+   "polarization": "p",
+   "purpose": "Absorbing exit medium, p.",
+   "file": "cases/R11.csv",
+   "solver_agreement": 7.771561172376096e-16,
+   "sha256": "a59ff6a20e3ae8529e3e8c871b890c20eb998b0b79cb0b4743fcbec3428de4cf"
+  },
+  {
+   "id": "R12",
+   "title": "50 nm absorbing film (eps 4, 2e4 S/m) on glass, 0.5 rad, s",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 2.25,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      2.25,
+      0.0
+     ],
+     "1450": [
+      2.25,
+      0.0
+     ],
+     "1700": [
+      2.25,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 4.0,
+      "sigma_S_per_m": 20000.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        4.0,
+        1.4390037991834217
+       ],
+       "1450": [
+        4.0,
+        1.738796257346634
+       ],
+       "1700": [
+        4.0,
+        2.0385887155098468
+       ]
+      },
+      "meep_D_conductivity_a_1um": 1.883651568334349
+     },
+     "thickness_nm": 50.0
+    }
+   ],
+   "theta0_rad": 0.5,
+   "polarization": "s",
+   "purpose": "Absorption inside a thin film: checks loss model mapping.",
+   "file": "cases/R12.csv",
+   "solver_agreement": 8.881784197001252e-16,
+   "sha256": "81d9b964d439249c9604e6ec1eb0353c12a71ef4467863c6d8fdae2d070c247f"
+  },
+  {
+   "id": "R13",
+   "title": "Highly conductive substrate (eps 1, 1e6 S/m), 0.5 rad, p",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 1000000.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      71.95018995917108
+     ],
+     "1450": [
+      1.0,
+      86.93981286733171
+     ],
+     "1700": [
+      1.0,
+      101.92943577549234
+     ]
+    },
+    "meep_D_conductivity_a_1um": 376.7303136668698
+   },
+   "layers": [],
+   "theta0_rad": 0.5,
+   "polarization": "p",
+   "purpose": "Strong absorber: catches loss-sign errors, which give R > 1 or T < 0.",
+   "file": "cases/R13.csv",
+   "solver_agreement": 9.992007221626409e-16,
+   "sha256": "586ad680bcc23a12667640612c29d74d820b6ab216c489c7bcced50bdcef2731"
+  },
+  {
+   "id": "R14",
+   "title": "Free-standing 500 nm weakly lossy slab (eps 12.11, 100 S/m), normal",
+   "ambient": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "substrate": {
+    "eps_inf": 1.0,
+    "sigma_S_per_m": 0.0,
+    "check_eps_re_im_at_nm": {
+     "1200": [
+      1.0,
+      0.0
+     ],
+     "1450": [
+      1.0,
+      0.0
+     ],
+     "1700": [
+      1.0,
+      0.0
+     ]
+    },
+    "meep_D_conductivity_a_1um": 0.0
+   },
+   "layers": [
+    {
+     "medium": {
+      "eps_inf": 12.1104,
+      "sigma_S_per_m": 100.0,
+      "check_eps_re_im_at_nm": {
+       "1200": [
+        12.1104,
+        0.0071950189959171075
+       ],
+       "1450": [
+        12.1104,
+        0.00869398128673317
+       ],
+       "1700": [
+        12.1104,
+        0.010192943577549234
+       ]
+      },
+      "meep_D_conductivity_a_1um": 0.0031107999212814583
+     },
+     "thickness_nm": 500.0
+    }
+   ],
+   "theta0_rad": 0.0,
+   "polarization": "s",
+   "purpose": "Small loss on a resonant slab: A is small but nonzero.",
+   "file": "cases/R14.csv",
+   "solver_agreement": 1.8318679906315083e-15,
+   "sha256": "55dbb6c3b0f32e32274cbf612818246d901346b8c45faea2672120d5890a08ca"
+  }
+ ]
+}

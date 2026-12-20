@@ -94,4 +94,4 @@ This repository contains public documentation, examples and feedback channels. I
 
 ## Reusing these materials
 
-The original community guides, examples and demo media are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt them commercially with attribution. Credit OpticAI, link to the license and indicate changes. See [LICENSE](LICENSE) for scope and suggested credit. Software and trademark rights are excluded.
+Original public community materials newly licensed from the MITNC adoption commit onward are provided under [MITNC-1.0](LICENSE), an MIT-style license excluding Anthropic and its affiliates. The license does not apply to the private engine or separately licensed client software (the offline client remains Apache-2.0). Earlier versions keep their previously granted CC BY 4.0 or other applicable rights; third-party contributions keep their own terms. See [LICENSE](LICENSE) for full scope and conditions.
